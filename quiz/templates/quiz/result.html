@@ -1,0 +1,127 @@
+{% extends 'quiz/base.html' %}
+
+{% block title %}Result - {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 900px;">
+  <div class="card mb-4">
+    <div class="card-body text-center">
+      <h3 class="mb-2">{{ quiz.title }} – Result</h3>
+      <p class="lead mb-1">
+        Score: <strong>{{ score }} / 100</strong>
+      </p>
+      <p class="text-muted mb-0">
+        Correct: {{ correct }} / {{ total }}
+      </p>
+    </div>
+  </div>
+
+  {% for item in results %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <p><strong>{{ forloop.counter }}. {{ item.question.text }}</strong></p>
+
+        {% if item.selected_option %}
+          {% if item.is_correct %}
+            <p class="mb-1 text-success">
+              Your answer: {{ item.selected_option.text }} ✓ (Correct)
+            </p>
+          {% else %}
+            <p class="mb-1 text-danger">
+              Your answer: {{ item.selected_option.text }} ✗ (Wrong)
+            </p>
+            <p class="mb-0 text-success">
+              Correct answer: {{ item.correct_option.text }}
+            </p>
+          {% endif %}
+        {% else %}
+          <p class="mb-1 text-warning">
+            You did not answer this question.
+          </p>
+          <p class="mb-0 text-success">
+            Correct answer: {{ item.correct_option.text }}
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ quiz.title }} - Result</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e3f2fd, #f8f9fa);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: #ffffff;
+      padding: 40px 50px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 400px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    h2 {
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      color: #333;
+      margin: 10px 0;
+    }
+    .score {
+      font-size: 22px;
+      color: #28a745;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    a {
+      display: inline-block;
+      margin-top: 25px;
+      text-decoration: none;
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #0056b3;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>{{ quiz.title }} - Results</h2>
+    <p><b>Correct Answers:</b> {{ correct }} / {{ total }}</p>
+    <p class="score">Your Score: {{ score }}%</p>
+
+    {% if score >= 50 %}
+      <p style="color: #28a745; font-weight: 600;">🎉 Great job! You passed this quiz.</p>
+    {% else %}
+      <p style="color: #dc3545; font-weight: 600;">😔 Keep practicing! You can do better next time.</p>
+    {% endif %}
+
+    <a href="{% url 'quiz_list' %}">Back to Quizzes</a>
+  </div>
+</body>
+</html> -->
