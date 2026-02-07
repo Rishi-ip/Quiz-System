@@ -1,0 +1,297 @@
+{% extends 'quiz/base.html' %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .about-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 20px;
+    }
+
+    .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 60px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-section {
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+    }
+
+    .header-section::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        margin: 20px auto 0;
+        border-radius: 2px;
+    }
+
+    h2 {
+        color: #2d3748;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .subtitle {
+        color: #718096;
+        font-size: 18px;
+        font-weight: 400;
+    }
+
+    .content-section {
+        margin-bottom: 50px;
+    }
+
+    p {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #4a5568;
+        margin-bottom: 25px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: justify;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin: 40px 0;
+    }
+
+    .feature-card {
+        background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+        padding: 30px;
+        border-radius: 15px;
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(102, 126, 234, 0.2);
+        border-color: #667eea;
+    }
+
+    .feature-icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .feature-card h4 {
+        color: #2d3748;
+        font-size: 20px;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .feature-card p {
+        color: #718096;
+        font-size: 15px;
+        margin: 0;
+        text-align: center;
+    }
+
+    .team-section {
+        margin-top: 60px;
+        padding-top: 50px;
+        border-top: 2px solid #e2e8f0;
+    }
+
+    .team-section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .team-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 30px;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .team-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .team-card:hover::before {
+        transform: translateY(0);
+    }
+
+    .team-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .team-card h3 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        position: relative;
+        z-index: 1;
+    }
+
+    .team-card p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.95);
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+
+    .cta-section {
+        text-align: center;
+        margin-top: 50px;
+        padding: 40px;
+        background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+        border-radius: 15px;
+        border: 2px solid #e2e8f0;
+    }
+
+    .cta-section h3 {
+        color: #2d3748;
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .cta-section p {
+        color: #718096;
+        font-size: 17px;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .cta-button {
+        display: inline-block;
+        padding: 15px 40px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    @media (max-width: 768px) {
+        .about-container {
+            padding: 40px 25px;
+        }
+
+        h2 {
+            font-size: 32px;
+        }
+
+        .features-grid,
+        .team-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="about-wrapper">
+    <div class="about-container">
+        <div class="header-section">
+            <h2>About QuizPro</h2>
+            <p class="subtitle">Empowering students through interactive learning</p>
+        </div>
+
+        <div class="content-section">
+            <p>
+                QuizPro is a simple and interactive quiz platform designed to help students 
+                test their knowledge in a fun and efficient way. Our goal is to provide 
+                quick, clean, and reliable quizzes that offer instant results and help learners 
+                track their performance easily.
+            </p>
+
+            <p>
+                From registration to attempting quizzes and viewing results, the entire experience 
+                is built to be smooth, fast, and user-friendly. We continuously work to add more 
+                smart features like question banks, APIs, leaderboards, and analytics.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h4>Instant Results</h4>
+                <p>Get immediate feedback on your quiz performance</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h4>Track Progress</h4>
+                <p>Monitor your learning journey with detailed analytics</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h4>Smart Quizzes</h4>
+                <p>Adaptive question banks tailored to your learning</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h4>Leaderboards</h4>
+                <p>Compete with peers and celebrate achievements</p>
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h2>Our Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <h3>Rishi Pandey & Saurabh Jha</h3>
+                    <p>Developer & Designer of QuizPro. Focused on building efficient and clean 
+                       student-friendly learning tools.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>Ready to Start Learning?</h3>
+            <p>Join thousands of students improving their knowledge every day</p>
+            <a href="#" class="cta-button">Get Started Now</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

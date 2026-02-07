@@ -1,0 +1,41 @@
+{% extends 'quiz/base.html' %}
+
+{% block title %}My Results - QuizPro{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 900px;">
+  <div class="mb-4 text-center">
+    <h2 class="fw-bold mb-1">My Quiz Results</h2>
+    <p class="text-muted mb-0">View your previous quiz attempts and scores.</p>
+  </div>
+
+  {% if attempts %}
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <table class="table mb-0 align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Quiz</th>
+              <th>Score</th>
+              <th>Date Attempted</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for attempt in attempts %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ attempt.quiz.title }}</td>
+                <td><strong>{{ attempt.score }}</strong> / 100</td>
+                <td>{{ attempt.date_attempted|date:"d M Y, H:i" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <p class="text-muted text-center">You have not attempted any quizzes yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
